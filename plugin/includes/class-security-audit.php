@@ -782,7 +782,7 @@ class Bricks_API_Bridge_Security_Audit {
 			5,
 			'info',
 			$active
-				? 'Bridge hardening is loaded (user-enum block, author-archive block, xmlrpc off, version-string strip, security headers, login rate-limit).'
+				? 'Bridge hardening is loaded (user-enum block, author-archive block, xmlrpc off, generator tag hidden, security headers, login rate-limit).'
 				: 'Bridge hardening class not detected.',
 			''
 		);

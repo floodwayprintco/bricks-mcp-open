@@ -52,8 +52,15 @@ class Bricks_API_Bridge_Security_Hardening {
 		// 4. Hide version strings.
 		add_filter( 'the_generator', '__return_empty_string' );
 		remove_action( 'wp_head', 'wp_generator' );
-		add_filter( 'style_loader_src', array( $this, 'strip_version_query' ), 9999 );
-		add_filter( 'script_loader_src', array( $this, 'strip_version_query' ), 9999 );
+		// Stripping ?ver from enqueued assets is opt-in. On hosts that cache static
+		// files for a year (SiteGround sends max-age=31536000), a versionless URL
+		// never changes, so returning visitors keep stale CSS/JS after every
+		// plugin or theme update. The WordPress version itself is already hidden
+		// by the generator filters above.
+		if ( apply_filters( 'bab_strip_asset_versions', (bool) get_option( 'bab_strip_asset_versions', false ) ) ) {
+			add_filter( 'style_loader_src', array( $this, 'strip_version_query' ), 9999 );
+			add_filter( 'script_loader_src', array( $this, 'strip_version_query' ), 9999 );
+		}
 
 		// 5. Disable XML-RPC.
 		add_filter( 'xmlrpc_enabled', '__return_false' );
